@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <title>Dettario: dove vanno i tuoi dati</title>
+  <meta name="description" content="Che cosa esce dal tuo computer quando usi Dettario, chi lo riceve, e che cosa resta lì.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="data">
+  <header class="top">
+    <a class="logo" href="index.html" aria-label="Dettario, pagina di download">
+      <svg viewBox="0 0 360 96" role="img" aria-label="Dettario">
+        <rect width="96" height="96" rx="23" fill="#1B2A46"/>
+        <path d="M68 23V54C68 64.77 59.27 73.5 48.5 73.5H29M68 54C68 43.23 59.27 34.5 48.5 34.5H38" fill="none" stroke="#FFF3DC" stroke-width="7.5" stroke-linecap="round"/>
+        <path d="M30 54H47" fill="none" stroke="#F5B968" stroke-width="7.5" stroke-linecap="round"/>
+        <g fill="none" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M149 54C149 62.5 142.5 69 134 69S119 62.5 119 54s6.5-15 15-15 15 6.5 15 15M149 25v43.5"/>
+          <path d="M161.5 54H189v-1.2C189 44.6 183.2 39 175.5 39c-8.1 0-14 6.7-14 15s6.2 15 14.6 15c4.2 0 8.2-1.5 11.2-4.5"/>
+          <path d="M202.5 30v29.5c0 6 3.2 9.5 8.7 9.5h2.3M196.7 40h16.4"/>
+          <path d="M225.5 30v29.5c0 6 3.2 9.5 8.7 9.5h2.3M219.7 40h16.4"/>
+          <path d="M273 54c0 8.5-6.5 15-15 15s-15-6.5-15-15 6.5-15 15-15 15 6.5 15 15M273 40v28.5"/>
+          <path d="M286 68.5V40m0 14c0-8.5 5.6-14.8 15-14.8"/>
+          <path d="M313 40v28.5"/>
+          <circle cx="340" cy="54" r="15"/>
+        </g>
+        <circle cx="313" cy="28.5" r="3.15" fill="currentColor"/>
+      </svg>
+    </a>
+    <a class="skip" href="index.html">Scarica Dettario</a>
+  </header>
+
+  <main class="sheet">
+    <div class="sheet-head">
+      <h1 class="display small">Dove vanno i tuoi dati</h1>
+      <p class="prose intro">Che cosa esce dal tuo computer quando usi Dettario, chi lo riceve, e che cosa resta lì.</p>
+    </div>
+
+    <div class="routes">
+      <div><span></span><p>La voce va a ElevenLabs, che la trascrive.</p></div>
+      <div><span></span><p>Il testo va ad Anthropic, che lo rifinisce con Claude.</p></div>
+      <div><span></span><p>L’archivio resta sul tuo computer.</p></div>
+    </div>
+    <p class="facts-note prose">Con le chiavi di Dettario voce e testo arrivano ai due servizi con gli account di chi ti ha invitato.</p>
+
+    <section class="facts" aria-labelledby="eleven">
+      <h2 class="label" id="eleven">ElevenLabs, la voce</h2>
+      <dl>
+        <div><dt>Riceve</dt><dd>La tua voce mentre detti, e l’audio dei meeting che fai trascrivere.</dd></div>
+        <div><dt>Conserva</dt><dd>Non dice per quanto: tiene i dati finché servono al servizio, poi li cancella o li separa da te. Dettario fa cancellare da ElevenLabs il testo di un meeting appena l’ha salvato sul tuo computer, e comunque dopo 14 giorni.</dd></div>
+        <div><dt>Addestra</dt><dd>Fuori dai contratti Enterprise può usare i dati per migliorare i suoi modelli. L’account è di chi ti ha invitato.</dd></div>
+        <div><dt>Dove</dt><dd>Negli Stati Uniti, scrive ElevenLabs. Tenerli in Europa si può solo con un contratto Enterprise.</dd></div>
+        <div><dt>Account</dt><dd>È quello di chi ti ha invitato: le sue impostazioni valgono anche per te.</dd></div>
+      </dl>
+    </section>
+
+    <section class="facts" aria-labelledby="anthropic">
+      <h2 class="label" id="anthropic">Anthropic, il testo</h2>
+      <dl>
+        <div><dt>Riceve</dt><dd>Il testo capito, quando Claude lo rifinisce; le riscritture della capsula; la trascrizione di un meeting, per le note e per «Chiedi». La voce no.</dd></div>
+        <div><dt>Conserva</dt><dd>Cancella ciò che riceve e ciò che scrive entro 30 giorni. Lo tiene di più solo se lo chiede la legge, o se un messaggio viola le sue regole d’uso: allora fino a due anni.</dd></div>
+        <div><dt>Addestra</dt><dd>Con l’API non addestra i suoi modelli su ciò che riceve e scrive.</dd></div>
+        <div><dt>Account</dt><dd>È quello di chi ti ha invitato: le sue impostazioni valgono anche per te.</dd></div>
+      </dl>
+    </section>
+
+    <section class="facts" aria-labelledby="server">
+      <h2 class="label" id="server">Il server di Dettario</h2>
+      <dl>
+        <div><dt>Dove</dt><dd>Su Supabase, a Francoforte.</dd></div>
+        <div><dt>Conserva</dt><dd>Il tuo indirizzo, il consumo del mese e, per ogni dettatura, solo numeri: parole, durata, tipo di app, attese, costo. Mai che cosa dici o scrivi, mai il titolo di una finestra.</dd></div>
+        <div><dt>Non conserva</dt><dd>Il testo che va ad Anthropic ci passa e non si salva. L’audio di un meeting ci resta il tempo della trascrizione: si toglie quando il testo è sul tuo computer, e comunque entro un giorno.</dd></div>
+        <div><dt>Chi li vede</dt><dd>Chi ti ha invitato: vede quanto detti e come va, mai che cosa scrivi.</dd></div>
+        <div><dt>Segnalazioni</dt><dd>Una segnalazione va al server, e per mail a chi ti ha invitato: ciò che scrivi, gli allegati tecnici, che non contengono testi né titoli, e, solo se li spunti, l’immagine della finestra e il testo dell’ultima dettatura. È l’unico caso in cui un testo tuo resta sul server.</dd></div>
+      </dl>
+    </section>
+
+    <section class="facts" aria-labelledby="pc">
+      <h2 class="label" id="pc">Il tuo computer</h2>
+      <dl>
+        <div><dt>Resta qui</dt><dd>L’archivio: le dettature con il testo capito e quello scritto, il dizionario, gli stili, le impostazioni. Le registrazioni dei meeting, con trascrizioni e note.</dd></div>
+        <div><dt>Audio</dt><dd>Quello delle dettature non si tiene. Resta solo se nessun servizio ha risposto, finché non riprovi.</dd></div>
+        <div><dt>Correzioni</dt><dd>Per un minuto dopo l’incolla Dettario rilegge il campo in cui ha scritto, per vedere che cosa correggi a mano: ciò che legge resta sul tuo computer.</dd></div>
+        <div><dt>Si collega</dt><dd>Anche a GitHub, per cercare gli aggiornamenti, e al server di Dettario, per l’account.</dd></div>
+      </dl>
+    </section>
+
+    <section class="facts" aria-labelledby="puoi">
+      <h2 class="label" id="puoi">Che cosa puoi fare</h2>
+      <dl>
+        <div><dt>App spente</dt><dd>In un’app spenta Dettario non ascolta, e niente esce dal computer.<span class="where">In Dettario: «App e stili».</span></dd></div>
+        <div><dt>Parole</dt><dd>Se il titolo della finestra contiene una parola riservata, per esempio il nome di un cliente, Dettario non ascolta.<span class="where">In Dettario: «App e stili», le parole riservate.</span></dd></div>
+        <div><dt>Pausa</dt><dd>Dettario non ascolta e non chiede delle call finché non la togli.<span class="where">In Dettario: «Pausa», nel pannello dell’icona accanto all’orologio.</span></dd></div>
+        <div><dt>Flusso</dt><dd>Il testo esce com’è detto e non va ad Anthropic. La voce va comunque a ElevenLabs.<span class="where">In Dettario: «Flusso», in fondo alla barra laterale.</span></dd></div>
+        <div><dt>Chiavi</dt><dd>Con le tue chiavi voce e testo vanno ai due servizi a nome tuo, con le impostazioni del tuo account, e dal server di Dettario non passa più niente delle dettature: né il testo di passaggio né i numeri.<span class="where">In Dettario: «Impostazioni».</span></dd></div>
+      </dl>
+    </section>
+
+    <div class="sources">
+      <p>Ciò che fanno ElevenLabs e Anthropic viene dalle loro pagine, lette il 15 dicembre 2026. Possono cambiare: valgono le loro.</p>
+      <p class="links">
+        <a href="https://elevenlabs.io/privacy-policy" rel="noopener noreferrer">Le regole di ElevenLabs</a>
+        <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data" rel="noopener noreferrer">Le regole di Anthropic</a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p><a href="index.html">Scarica Dettario</a> per Windows 10 e 11. Mac in arrivo.</p>
+    <p>Questa pagina non usa cookie né strumenti di tracciamento.</p>
+  </footer>
+</body>
+</html>

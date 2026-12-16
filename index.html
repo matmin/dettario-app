@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <title>Dettario: scarica per Windows</title>
+  <meta name="description" content="Dettario scrive quello che dici, in qualsiasi app, e fa delle call degli appunti. Per Windows 10 e 11, su invito.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="#" aria-label="Dettario">
+      <svg viewBox="0 0 360 96" role="img" aria-label="Dettario">
+        <rect width="96" height="96" rx="23" fill="#1B2A46"/>
+        <path d="M68 23V54C68 64.77 59.27 73.5 48.5 73.5H29M68 54C68 43.23 59.27 34.5 48.5 34.5H38" fill="none" stroke="#FFF3DC" stroke-width="7.5" stroke-linecap="round"/>
+        <path d="M30 54H47" fill="none" stroke="#F5B968" stroke-width="7.5" stroke-linecap="round"/>
+        <g fill="none" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M149 54C149 62.5 142.5 69 134 69S119 62.5 119 54s6.5-15 15-15 15 6.5 15 15M149 25v43.5"/>
+          <path d="M161.5 54H189v-1.2C189 44.6 183.2 39 175.5 39c-8.1 0-14 6.7-14 15s6.2 15 14.6 15c4.2 0 8.2-1.5 11.2-4.5"/>
+          <path d="M202.5 30v29.5c0 6 3.2 9.5 8.7 9.5h2.3M196.7 40h16.4"/>
+          <path d="M225.5 30v29.5c0 6 3.2 9.5 8.7 9.5h2.3M219.7 40h16.4"/>
+          <path d="M273 54c0 8.5-6.5 15-15 15s-15-6.5-15-15 6.5-15 15-15 15 6.5 15 15M273 40v28.5"/>
+          <path d="M286 68.5V40m0 14c0-8.5 5.6-14.8 15-14.8"/>
+          <path d="M313 40v28.5"/>
+          <circle cx="340" cy="54" r="15"/>
+        </g>
+        <circle cx="313" cy="28.5" r="3.15" fill="currentColor"/>
+      </svg>
+    </a>
+    <a class="skip" href="#installa">Come si installa</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="pitch">
+        <h1 class="display"><span>Parla in qualsiasi app.</span> <span>Esce scritto bene.</span></h1>
+        <p class="lede prose">Tieni premuto un tasto, di’ quello che vuoi scrivere e rilascia: Dettario lo mette dove c’è il cursore, con la punteggiatura giusta e senza gli «ehm». E le call diventano appunti.</p>
+
+        <div class="get on-desktop">
+          <a class="btn-solid big" id="download" href="https://github.com/matmin/dettario-app/releases/latest">Scarica per Windows</a>
+          <p class="meta" id="meta">Per Windows 10 e 11.</p>
+          <p class="meta">Serve un invito: si entra con l’indirizzo a cui è arrivato.</p>
+          <p class="meta dati-link"><a href="dati.html">Dove vanno i tuoi dati</a>: che cosa esce dal computer e chi lo riceve.</p>
+          <p class="note on-mac">Sei su un Mac: la versione per Mac arriva più avanti. Questa è per Windows.</p>
+        </div>
+
+        <div class="get on-phone">
+          <p class="phone-note prose">Dettario si installa sul computer, non sul telefono. Mandati il link e aprilo da lì.</p>
+          <div class="row">
+            <button class="btn-solid big" id="share" type="button">Mandati il link</button>
+            <a class="btn-quiet" id="mail" href="mailto:?subject=Dettario">Per mail</a>
+          </div>
+          <p class="meta" id="shared" aria-live="polite"></p>
+          <p class="meta dati-link"><a href="dati.html">Dove vanno i tuoi dati</a>: che cosa esce dal computer e chi lo riceve.</p>
+        </div>
+      </div>
+
+      <figure class="demo" id="demo" aria-label="Dettario mentre scrive un messaggio dettato">
+        <div class="stage">
+        <div class="win" data-app="msg">
+          <div class="win-bar">
+            <span class="win-title" id="win-title">Messaggi</span>
+            <span class="win-ctl" aria-hidden="true"><i class="min"></i><i class="max"></i><i class="cls"></i></span>
+          </div>
+          <div class="win-body">
+            <div class="thread" aria-hidden="true">
+              <p class="bubble">A che ora arrivi stasera?</p>
+            </div>
+            <div class="subject" aria-hidden="true">Oggetto: Riunione di giovedì</div>
+            <p class="out hand" id="out" aria-live="off"></p>
+          </div>
+        </div>
+
+        <div class="float" id="float" data-on>
+          <div class="glow"></div>
+          <div class="capsule" id="capsule" data-state="done">
+            <svg class="rim" id="rim" viewBox="0 0 272 40" preserveAspectRatio="none" aria-hidden="true">
+              <path class="rim-bar" d="M1 20A19 19 0 0 1 20 1H252A19 19 0 0 1 271 20A19 19 0 0 1 252 39H20A19 19 0 0 1 1 20Z" pathLength="1"/>
+              <path class="rim-tip" d="M1 20A19 19 0 0 1 20 1H252A19 19 0 0 1 271 20A19 19 0 0 1 252 39H20A19 19 0 0 1 1 20Z" pathLength="1"/>
+            </svg>
+            <div class="face listen">
+              <span class="lead"><canvas id="wave" width="84" height="20"></canvas></span>
+              <div class="words" id="words"><span></span></div>
+            </div>
+            <div class="face write centered">
+              <span class="lead"><svg class="stroke" width="46" height="18" viewBox="0 0 46 18" fill="none" aria-hidden="true"><path d="M2 12c3-9 6-9 7 0s4 5 6-2 5-6 6 2 4 6 6-1 5-7 7 1 4 4 10-3" pathLength="1" stroke="#ffe84f" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+              Scrivo
+            </div>
+            <div class="face done centered">
+              <span class="lead"><svg class="stamp" width="17" height="17" viewBox="0 0 256 256" aria-hidden="true"><path d="M40 144l56 56L224 72" fill="none" stroke="#ffe84f" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              Fatto <span class="dim" id="count">12 parole</span>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <figcaption class="howto">
+          <span class="key" id="key">Ctrl</span>
+          <span id="caption">Tieni premuto Ctrl destro, parla, rilascia.</span>
+          <button class="pause" id="pause" type="button">Ferma l’animazione</button>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="steps" id="installa" aria-labelledby="installa-t">
+      <div class="sheet-head">
+        <h2 class="title" id="installa-t">Installarlo, in tre passi</h2>
+        <p class="prose intro">Ci vogliono un paio di minuti. Serve un computer con Windows 10 o 11, e un invito: senza invito non si entra.</p>
+      </div>
+
+      <ol class="list">
+        <li class="step">
+          <span class="num" aria-hidden="true">1</span>
+          <div class="text">
+            <h3 class="heading">Scarica Dettario</h3>
+            <p class="prose">Clicca <a href="https://github.com/matmin/dettario-app/releases/latest" data-dl>Scarica per Windows</a>. Arriva un file solo, <span class="file" data-file>Dettario-Setup.exe</span>, nella cartella Download.</p>
+            <p class="prose fallback" hidden>Si apre la pagina della versione: lì clicca il file che finisce in <span class="file">.exe</span>.</p>
+            <p class="aside">Se il browser dice che il file non viene scaricato spesso, scegli «Mantieni». In Edge è nel menu «…» accanto al file, poi «Mantieni comunque».</p>
+          </div>
+          <figure class="pic" aria-hidden="true">
+            <div class="dl">
+              <p class="dl-head">Download</p>
+              <div class="dl-row">
+                <svg class="dl-icon" viewBox="0 0 96 96"><rect width="96" height="96" rx="23" fill="#1B2A46"/><path d="M68 23V54C68 64.77 59.27 73.5 48.5 73.5H29M68 54C68 43.23 59.27 34.5 48.5 34.5H38" fill="none" stroke="#FFF3DC" stroke-width="7.5" stroke-linecap="round"/><path d="M30 54H47" fill="none" stroke="#F5B968" stroke-width="7.5" stroke-linecap="round"/></svg>
+                <div>
+                  <b data-file>Dettario-Setup.exe</b>
+                  <small><span data-size></span>completato</small>
+                  <span class="dl-open">Apri file</span>
+                </div>
+              </div>
+            </div>
+          </figure>
+        </li>
+
+        <li class="step">
+          <span class="num" aria-hidden="true">2</span>
+          <div class="text">
+            <h3 class="heading">Aprilo, e lascialo partire</h3>
+            <p class="prose">La prima volta Windows mostra una finestra blu, «Windows ha protetto il PC». Lo fa con tutte le app nuove che non conosce ancora. Clicca «Ulteriori informazioni», poi «Esegui comunque».</p>
+            <p class="aside">Dettario si installa da solo in meno di un minuto e si apre. Non chiede la password del computer, e gli aggiornamenti non mostrano più questa finestra.</p>
+          </div>
+          <figure class="pic smart" aria-hidden="true">
+            <div class="ss">
+              <span class="ss-x"></span>
+              <p class="ss-title">Windows ha protetto il PC</p>
+              <p class="ss-text">Microsoft Defender SmartScreen ha impedito l’avvio di un’app non riconosciuta. L’esecuzione di questa app potrebbe costituire un rischio per il PC.</p>
+              <p><span class="ss-link circled">Ulteriori informazioni<span class="cursor"></span></span></p>
+              <div class="ss-foot"><span class="ss-btn">Non eseguire</span></div>
+            </div>
+            <div class="ss">
+              <span class="ss-x"></span>
+              <p class="ss-title">Windows ha protetto il PC</p>
+              <p class="ss-text">Microsoft Defender SmartScreen ha impedito l’avvio di un’app non riconosciuta. L’esecuzione di questa app potrebbe costituire un rischio per il PC.</p>
+              <p class="ss-text">App: <span data-file>Dettario-Setup.exe</span><br>Autore: Autore sconosciuto</p>
+              <div class="ss-foot"><span class="ss-btn circled">Esegui comunque<span class="cursor"></span></span><span class="ss-btn">Non eseguire</span></div>
+            </div>
+          </figure>
+        </li>
+
+        <li class="step">
+          <span class="num" aria-hidden="true">3</span>
+          <div class="text">
+            <h3 class="heading">Entra con l’invito</h3>
+            <p class="prose">Quando Dettario si apre, scrivi l’indirizzo a cui è arrivato l’invito e premi «Mandami il codice». Poi scrivi le sei cifre che ti arrivano per mail e premi «Entra».</p>
+            <p class="aside">Il codice vale un’ora. Se non arriva, guarda nella posta indesiderata.</p>
+          </div>
+          <figure class="pic pair" aria-hidden="true">
+            <div class="app">
+              <div class="app-bar"><svg viewBox="0 0 360 96"><rect width="96" height="96" rx="23" fill="#1B2A46"/><path d="M68 23V54C68 64.77 59.27 73.5 48.5 73.5H29M68 54C68 43.23 59.27 34.5 48.5 34.5H38" fill="none" stroke="#FFF3DC" stroke-width="7.5" stroke-linecap="round"/><path d="M30 54H47" fill="none" stroke="#F5B968" stroke-width="7.5" stroke-linecap="round"/><g fill="none" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"><path d="M149 54C149 62.5 142.5 69 134 69S119 62.5 119 54s6.5-15 15-15 15 6.5 15 15M149 25v43.5"/><path d="M161.5 54H189v-1.2C189 44.6 183.2 39 175.5 39c-8.1 0-14 6.7-14 15s6.2 15 14.6 15c4.2 0 8.2-1.5 11.2-4.5"/><path d="M202.5 30v29.5c0 6 3.2 9.5 8.7 9.5h2.3M196.7 40h16.4"/><path d="M225.5 30v29.5c0 6 3.2 9.5 8.7 9.5h2.3M219.7 40h16.4"/><path d="M273 54c0 8.5-6.5 15-15 15s-15-6.5-15-15 6.5-15 15-15 15 6.5 15 15M273 40v28.5"/><path d="M286 68.5V40m0 14c0-8.5 5.6-14.8 15-14.8"/><path d="M313 40v28.5"/><circle cx="340" cy="54" r="15"/></g><circle cx="313" cy="28.5" r="3.15" fill="currentColor"/></svg></div>
+              <div class="app-body">
+                <p class="app-title">Il tuo account</p>
+                <div class="app-row"><span class="app-m">Mail</span><span class="app-v"><span class="field typed">nome@esempio.it</span><span class="btn">Mandami il codice</span></span></div>
+                <div class="app-row"><span class="app-m"></span><span class="app-help">Il codice arriva per mail e vale un’ora.</span></div>
+                <div class="app-row"><span class="app-m"></span><span class="app-links"><span>Hai già un codice? Scrivilo qui</span></span></div>
+              </div>
+            </div>
+            <div class="app">
+              <div class="app-bar"><svg viewBox="0 0 360 96"><rect width="96" height="96" rx="23" fill="#1B2A46"/><path d="M68 23V54C68 64.77 59.27 73.5 48.5 73.5H29M68 54C68 43.23 59.27 34.5 48.5 34.5H38" fill="none" stroke="#FFF3DC" stroke-width="7.5" stroke-linecap="round"/><path d="M30 54H47" fill="none" stroke="#F5B968" stroke-width="7.5" stroke-linecap="round"/><g fill="none" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"><path d="M149 54C149 62.5 142.5 69 134 69S119 62.5 119 54s6.5-15 15-15 15 6.5 15 15M149 25v43.5"/><path d="M161.5 54H189v-1.2C189 44.6 183.2 39 175.5 39c-8.1 0-14 6.7-14 15s6.2 15 14.6 15c4.2 0 8.2-1.5 11.2-4.5"/><path d="M202.5 30v29.5c0 6 3.2 9.5 8.7 9.5h2.3M196.7 40h16.4"/><path d="M225.5 30v29.5c0 6 3.2 9.5 8.7 9.5h2.3M219.7 40h16.4"/><path d="M273 54c0 8.5-6.5 15-15 15s-15-6.5-15-15 6.5-15 15-15 15 6.5 15 15M273 40v28.5"/><path d="M286 68.5V40m0 14c0-8.5 5.6-14.8 15-14.8"/><path d="M313 40v28.5"/><circle cx="340" cy="54" r="15"/></g><circle cx="313" cy="28.5" r="3.15" fill="currentColor"/></svg></div>
+              <div class="app-body">
+                <p class="app-title">Il tuo account</p>
+                <div class="app-row"><span class="app-m">Codice</span><span class="app-v"><span class="field code">4 8 1 0 2 7</span><span class="btn">Entra</span></span></div>
+                <div class="app-row"><span class="app-m"></span><span class="app-help">Codice mandato a nome@esempio.it: vale un’ora. Se non lo trovi, guarda nella posta indesiderata.</span></div>
+                <div class="app-row"><span class="app-m"></span><span class="app-links"><span>Rimandami il codice</span><span>Cambia indirizzo</span><span>Non riesci a entrare? Segnalalo</span></span></div>
+              </div>
+            </div>
+          </figure>
+        </li>
+      </ol>
+    </section>
+
+    <section class="calls" aria-labelledby="calls-t">
+      <div class="calls-text">
+        <h2 class="title" id="calls-t">E le call diventano appunti</h2>
+        <p class="prose">Quando cominci una call, Dettario ti chiede se registrarla. Alla fine trovi la trascrizione con chi ha detto che cosa, e le note: che cosa si è deciso e chi deve fare che cosa.</p>
+      </div>
+      <div class="notes" aria-label="Esempio di note di una call">
+        <p class="notes-head">Call di giovedì <span>24 min, tre voci</span></p>
+        <div class="notes-row"><span class="notes-m">Deciso</span><p>La cena di fine anno si fa sabato 20, alle 20:30. Ognuno porta un dolce.</p></div>
+        <div class="notes-row"><span class="notes-m">Da fare</span><p><span class="hand">Tu</span>: prenoti la sala entro venerdì.<br>Voce 2: manda a tutti l’indirizzo.</p></div>
+        <div class="notes-row"><span class="notes-m">Hai parlato</span><p><span class="share"><i></i></span> il 38% del tempo</p></div>
+      </div>
+    </section>
+
+    <section class="help" aria-labelledby="help-t">
+      <h2 class="title" id="help-t">Se ti blocchi</h2>
+      <dl class="faq">
+        <dt>Windows non mi lascia installare</dt>
+        <dd>Se non vedi «Esegui comunque», il computer probabilmente è di lavoro e accetta solo le app che sceglie l’azienda. Scrivi a chi ti ha invitato.</dd>
+        <dt>Il codice non arriva, o non va</dt>
+        <dd>Guarda nella posta indesiderata, poi premi «Rimandami il codice». Se ancora non va, nella stessa schermata c’è «Non riesci a entrare? Segnalalo»: chi ti ha invitato lo legge.</dd>
+        <dt>Il tasto non fa niente</dt>
+        <dd>Il tasto è Ctrl destro, accanto alle frecce; si cambia in «Impostazioni». Se il tuo portatile non ce l’ha, scegline un altro al primo avvio.</dd>
+        <dt>Altro</dt>
+        <dd>Scrivi a chi ti ha invitato. Da dentro Dettario c’è anche «Segnala», nel pannello dell’icona accanto all’orologio.</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Dettario <span data-ver></span> per Windows 10 e 11. Mac in arrivo.</p>
+    <p><a href="dati.html">Dove vanno i tuoi dati</a>. Questa pagina non usa cookie né strumenti di tracciamento: chiede a GitHub solo qual è l’ultima versione.</p>
+  </footer>
+</body>
+</html>

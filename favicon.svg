@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 96 96" role="img" aria-labelledby="title description">
+  <title id="title">Dettario</title>
+  <desc id="description">Icona blu inchiostro con una d formata da righe di testo crema e ambra.</desc>
+  <rect width="96" height="96" rx="23" fill="#1B2A46"/>
+  <path d="M68 23V54C68 64.77 59.27 73.5 48.5 73.5H29M68 54C68 43.23 59.27 34.5 48.5 34.5H38" fill="none" stroke="#FFF3DC" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M30 54H47" fill="none" stroke="#F5B968" stroke-width="7.5" stroke-linecap="round"/>
+</svg>
