@@ -73,10 +73,24 @@
       <h2 class="label" id="server">Il server di Dettario</h2>
       <dl>
         <div><dt>Dove</dt><dd>Su Supabase, a Francoforte.</dd></div>
-        <div><dt>Conserva</dt><dd>Il tuo indirizzo, il consumo del mese e, per ogni dettatura, solo numeri: parole, durata, tipo di app, attese, costo. Mai che cosa dici o scrivi, mai il titolo di una finestra.</dd></div>
+        <div><dt>Conserva</dt><dd>Il tuo indirizzo, il consumo del mese e i segnali d’uso, se non li hai spenti (vedi sotto). Mai i tuoi testi, mai il titolo di una finestra.</dd></div>
         <div><dt>Non conserva</dt><dd>Il testo che va ad Anthropic ci passa e non si salva. L’audio di un meeting ci resta il tempo della trascrizione: si toglie quando il testo è sul tuo computer, e comunque entro un giorno.</dd></div>
-        <div><dt>Chi li vede</dt><dd>Chi ti ha invitato: vede quanto detti e come va, mai che cosa scrivi.</dd></div>
-        <div><dt>Segnalazioni</dt><dd>Una segnalazione va al server, e per mail a chi ti ha invitato: ciò che scrivi, gli allegati tecnici, che non contengono testi né titoli, e, solo se li spunti, l’immagine della finestra e il testo dell’ultima dettatura. È l’unico caso in cui un testo tuo resta sul server.</dd></div>
+        <div><dt>Chi li vede</dt><dd>Chi ti ha invitato, in «Persone» e in «Uso».</dd></div>
+        <div><dt>Segnalazioni</dt><dd>Una segnalazione va al server, e per mail a chi ti ha invitato: ciò che scrivi, gli allegati tecnici, che non contengono testi né titoli, e, solo se li spunti, l’immagine della finestra e il testo dell’ultima dettatura. È l’unico caso in cui un tuo testo intero resta sul server.</dd></div>
+      </dl>
+    </section>
+
+    <section class="facts" id="segnali" aria-labelledby="segnali-h">
+      <h2 class="label" id="segnali-h">I segnali d’uso</h2>
+      <dl>
+        <div><dt>Partono</dt><dd>Come usi Dettario, legato al tuo account, con le chiavi di Dettario e con le tue. Per ogni dettatura: lo stile (messaggio, mail, documento…), il modello, quante parole hai detto e quante ne ha scritte, le attese, se l’hai corretta a mano. Per ogni funzione: quante volte la usi, e quando qualcosa non va, con un nome da un elenco fisso («microfono», «rete», «tetto»).</dd></div>
+        <div><dt>Correzioni</dt><dd>Quando correggi poche parole, la coppia breve parte così com’è, nomi e numeri compresi. Se correggi «Mirco» in «Marco», chi ti ha invitato legge «Mirco → Marco». Partono allo stesso modo «alle 10 → alle 11» e «perche → perché». Di una correzione più lunga parte solo che c’è stata, con quante parole.</dd></div>
+        <div><dt>Non parte mai</dt><dd>Il testo dettato o scritto, l’audio, il titolo della finestra, il nome dell’app (solo il suo stile), le correzioni più lunghe di una coppia breve. Da un’app spenta o da una finestra riservata non parte niente, perché lì Dettario non ascolta.</dd></div>
+        <div><dt>Chi li vede</dt><dd>Chi ti ha invitato, nella pagina «Uso». Servono a decidere che cosa migliorare: quale modello sbaglia di più, quali parole si correggono più spesso, dove ci si ferma.</dd></div>
+        <div><dt>Dove</dt><dd>Sul server di Dettario, a Francoforte.</dd></div>
+        <div><dt>Per quanto</dt><dd>Un anno, poi si cancellano.</dd></div>
+        <div><dt>Si spegne</dt><dd>Da spento non parte più niente, da subito.<span class="where">In Dettario: «Impostazioni», «Manda i segnali d’uso».</span></dd></div>
+        <div><dt>Si cancella</dt><dd>Spento l’interruttore, «Cancella quelli già mandati» li toglie dal server.</dd></div>
       </dl>
     </section>
 
@@ -85,7 +99,7 @@
       <dl>
         <div><dt>Resta qui</dt><dd>L’archivio: le dettature con il testo capito e quello scritto, il dizionario, gli stili, le impostazioni. Le registrazioni dei meeting, con trascrizioni e note.</dd></div>
         <div><dt>Audio</dt><dd>Quello delle dettature non si tiene. Resta solo se nessun servizio ha risposto, finché non riprovi.</dd></div>
-        <div><dt>Correzioni</dt><dd>Per un minuto dopo l’incolla Dettario rilegge il campo in cui ha scritto, per vedere che cosa correggi a mano: ciò che legge resta sul tuo computer.</dd></div>
+        <div><dt>Correzioni</dt><dd>Per un minuto dopo l’incolla Dettario rilegge il campo in cui ha scritto, per vedere che cosa correggi a mano: ciò che legge resta sul tuo computer, tranne le coppie brevi di parole corrette, che partono con i segnali d’uso, nomi e numeri compresi.</dd></div>
         <div><dt>Si collega</dt><dd>Anche a GitHub, per cercare gli aggiornamenti, e al server di Dettario, per l’account.</dd></div>
       </dl>
     </section>
@@ -97,7 +111,7 @@
         <div><dt>Parole</dt><dd>Se il titolo della finestra contiene una parola riservata, per esempio il nome di un cliente, Dettario non ascolta.<span class="where">In Dettario: «App e stili», le parole riservate.</span></dd></div>
         <div><dt>Pausa</dt><dd>Dettario non ascolta e non chiede delle call finché non la togli.<span class="where">In Dettario: «Pausa», nel pannello dell’icona accanto all’orologio.</span></dd></div>
         <div><dt>Flusso</dt><dd>Il testo esce com’è detto e non va ad Anthropic. La voce va comunque a ElevenLabs.<span class="where">In Dettario: «Flusso», in fondo alla barra laterale.</span></dd></div>
-        <div><dt>Chiavi</dt><dd>Con le tue chiavi voce e testo vanno ai due servizi a nome tuo, con le impostazioni del tuo account, e dal server di Dettario non passa più niente delle dettature: né il testo di passaggio né i numeri.<span class="where">In Dettario: «Impostazioni».</span></dd></div>
+        <div><dt>Chiavi</dt><dd>Con le tue chiavi voce e testo vanno ai due servizi a nome tuo, con le impostazioni del tuo account, e dal server di Dettario non passa più il testo delle dettature. I segnali d’uso sì, se non li spegni.<span class="where">In Dettario: «Impostazioni».</span></dd></div>
       </dl>
     </section>
 

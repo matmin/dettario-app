@@ -1429,3 +1429,5 @@ b {
 .ss-btn.circled::after {
   inset: -11px -8px -10px -8px;
 }
+
+.facts { scroll-margin-top: 24px; }
