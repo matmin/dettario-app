@@ -1,0 +1,354 @@
+/*
+  Bozza della pagina di chi invita: la pagina «Persone» dell'app, sul web.
+  Stessa carta della pagina dei dati: margine a sinistra con orari e cifre, una riga verticale, il testo.
+  Niente card e niente colori nuovi; il giallo solo sul segno «Esempio», il rosso mai.
+*/
+.people .sheet-head {
+  margin-left: calc(var(--margin) + 1px + 40px);
+}
+
+.who {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  color: var(--graphite-2);
+  font-size: 0.9375rem;
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.link:hover {
+  color: var(--graphite);
+}
+
+/* Le sezioni: il titolo sulla colonna del testo, come nella pagina dei dati. */
+.block {
+  margin-top: 56px;
+}
+.block .label {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  max-width: 40rem;
+  margin: 0 0 10px calc(var(--margin) + 1px + 40px);
+  font: 580 1.375rem/1.25 var(--serif);
+  letter-spacing: -0.008em;
+  font-variation-settings: 'SOFT' 70, 'WONK' 0;
+}
+.count {
+  color: var(--graphite-3);
+  font: 500 0.9375rem/1 var(--sans);
+}
+.count:empty {
+  display: none;
+}
+
+/* Una riga: margine, riga verticale, testo. */
+.line {
+  display: grid;
+  grid-template-columns: var(--margin) minmax(0, 44rem);
+  column-gap: 40px;
+  align-items: baseline;
+  padding: 14px 0;
+  background: linear-gradient(var(--rule), var(--rule)) calc(var(--margin) + 20px) 0 / 1px 100% no-repeat;
+}
+.line .m {
+  justify-self: end;
+  color: var(--graphite-3);
+  font: 400 0.875rem/1.4 var(--sans);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.line + .line .v {
+  border-top: 1px solid var(--rule);
+  padding-top: 14px;
+  margin-top: -14px;
+}
+.line.said + .line .v,
+.line + .line.said .v {
+  border-top: 0;
+}
+.sheet > .line {
+  margin-top: 36px;
+}
+
+.name {
+  font: 580 1.1875rem/1.3 var(--serif);
+  letter-spacing: -0.006em;
+  font-variation-settings: 'SOFT' 70, 'WONK' 0;
+}
+.sub {
+  margin-top: 2px;
+  color: var(--graphite-2);
+  font: 400 0.9375rem/1.5 var(--sans);
+}
+/* Le parole di un altro: tra virgolette basse, in grafite, non in blu. */
+.quote {
+  margin-top: 6px;
+  font: var(--prose-weight) 1.0625rem/1.55 var(--serif);
+  font-variation-settings: 'SOFT' 30, 'WONK' 0;
+}
+.person.off .name,
+.person.off .sub {
+  color: var(--graphite-3);
+}
+.person.erased .name {
+  color: var(--graphite-3);
+  font-weight: 500;
+}
+.person.fresh .name::after {
+  content: 'nuova';
+  margin-left: 10px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--wash);
+  color: var(--graphite-2);
+  font: 500 0.75rem/1.4 var(--sans);
+  vertical-align: 3px;
+}
+.note-line {
+  color: var(--graphite-2);
+  font: 400 0.9375rem/1.5 var(--sans);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 8px;
+  font-size: 0.9375rem;
+}
+
+/* Campi e bottoni in fila; a capo quando non ci stanno. */
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.acts {
+  margin-top: 12px;
+}
+.input {
+  height: 46px;
+  min-width: 0;
+  padding: 0 14px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--sheet);
+  color: var(--graphite);
+  font: 400 1rem/1 var(--sans);
+}
+.input::placeholder {
+  color: var(--graphite-3);
+}
+.input:focus-visible {
+  outline-offset: 1px;
+}
+#mail,
+.confirm .input {
+  flex: 1 1 18rem;
+}
+.input.digits {
+  width: 11rem;
+  letter-spacing: 0.3em;
+  font-variant-numeric: tabular-nums;
+}
+.add #add-mail {
+  flex: 1 1 14rem;
+}
+.add #add-name {
+  flex: 1 1 10rem;
+}
+.cap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--graphite-2);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+.input.amount {
+  width: 5.5rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.btn-solid:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.btn-solid:disabled:hover {
+  background: var(--graphite);
+}
+.hint {
+  margin-top: 10px;
+  color: var(--graphite-3);
+  font: 400 0.875rem/1.5 var(--sans);
+}
+.hint.bad {
+  color: var(--graphite);
+}
+.hint-inline {
+  margin-left: 12px;
+  color: var(--graphite-3);
+  font-size: 0.875rem;
+}
+
+/* «Modifica»: un pannello sotto la riga, con il suo margine piccolo. */
+.panel {
+  margin-top: 14px;
+  padding: 6px 0 4px;
+  border-top: 1px solid var(--rule);
+}
+.pl {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: baseline;
+  padding-top: 14px;
+}
+.pm {
+  color: var(--graphite-3);
+  font-size: 0.875rem;
+}
+.pl .hint {
+  margin-top: 8px;
+}
+/* «Elimina» sta in fondo, dopo una riga sottile e 24 px di spazio: mai accanto a «Togli l'accesso». */
+.erase {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.9375rem;
+}
+.confirm-t {
+  font: 580 1.1875rem/1.3 var(--serif);
+  font-variation-settings: 'SOFT' 70, 'WONK' 0;
+}
+.cl {
+  margin-top: 6px;
+  color: var(--graphite-2);
+  font: 400 0.9375rem/1.5 var(--sans);
+}
+.cl.strong {
+  color: var(--graphite);
+  font-weight: 600;
+}
+.confirm .pl {
+  padding-top: 16px;
+}
+
+/* «Il conto»: una riga per persona, il totale in grande. */
+.bill > div {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 5px 0;
+  font-size: 0.9375rem;
+}
+.bill dt {
+  color: var(--graphite);
+}
+.bill dd {
+  flex: 1;
+  margin: 0;
+  color: var(--graphite-2);
+  text-align: right;
+}
+.bill .total {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+.bill .total dt {
+  font: 580 1.1875rem/1.3 var(--serif);
+  font-variation-settings: 'SOFT' 70, 'WONK' 0;
+}
+.bill .total dd {
+  color: var(--graphite);
+  font: 560 1.75rem/1 var(--serif);
+  font-variant-numeric: tabular-nums;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+}
+
+/* Sul telefono: una colonna sola; il margine va sopra, piccolo. */
+@media (max-width: 600px) {
+  .people .sheet-head,
+  .block .label {
+    margin-left: 0;
+  }
+  .line {
+    grid-template-columns: minmax(0, 1fr);
+    background: none;
+    padding: 16px 0;
+  }
+  .line .m {
+    justify-self: start;
+    margin-bottom: 4px;
+  }
+  .line .m:empty {
+    display: none;
+  }
+  .line + .line .v {
+    border-top: 0;
+    padding-top: 0;
+    margin-top: 0;
+  }
+  .line + .line {
+    border-top: 1px solid var(--rule);
+  }
+  .line.said,
+  .line + .line.said {
+    border-top: 0;
+  }
+  .fields > .input,
+  .fields > .btn-solid {
+    flex: 1 1 100%;
+  }
+  .fields > .cap {
+    flex: 1 1 auto;
+  }
+  .acts .btn-solid {
+    flex: 1 1 auto;
+  }
+  .input.digits {
+    width: auto;
+  }
+  .pl {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 6px;
+  }
+  .hint-inline {
+    display: block;
+    margin: 4px 0 0;
+  }
+  .who-mail {
+    display: none;
+  }
+}
+.mail {
+  margin-top: 1px;
+  color: var(--graphite-3);
+  font: 400 0.875rem/1.45 var(--sans);
+}
+/* Nell'accesso mail e codice sono un passo solo alla volta: niente riga tra i due. */
+#gate .line,
+#gate .line .v {
+  border-top: 0;
+}
+#gate .line + .line .v {
+  padding-top: 0;
+  margin-top: 0;
+}
+.pl .fields > .cap {
+  flex: 0 0 auto;
+}

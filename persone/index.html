@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://iplkbcvuwdnmvgcoozra.supabase.co; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light dark">
+  <title>Dettario: persone</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="persone.css">
+</head>
+<body class="people">
+  <header class="top">
+    <span class="logo" aria-label="Dettario">
+      <svg viewBox="0 0 360 96" role="img" aria-label="Dettario">
+        <rect width="96" height="96" rx="23" fill="#1B2A46"/>
+        <path d="M68 23V54C68 64.77 59.27 73.5 48.5 73.5H29M68 54C68 43.23 59.27 34.5 48.5 34.5H38" fill="none" stroke="#FFF3DC" stroke-width="7.5" stroke-linecap="round"/>
+        <path d="M30 54H47" fill="none" stroke="#F5B968" stroke-width="7.5" stroke-linecap="round"/>
+        <g fill="none" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M149 54C149 62.5 142.5 69 134 69S119 62.5 119 54s6.5-15 15-15 15 6.5 15 15M149 25v43.5"/>
+          <path d="M161.5 54H189v-1.2C189 44.6 183.2 39 175.5 39c-8.1 0-14 6.7-14 15s6.2 15 14.6 15c4.2 0 8.2-1.5 11.2-4.5"/>
+          <path d="M202.5 30v29.5c0 6 3.2 9.5 8.7 9.5h2.3M196.7 40h16.4"/>
+          <path d="M225.5 30v29.5c0 6 3.2 9.5 8.7 9.5h2.3M219.7 40h16.4"/>
+          <path d="M273 54c0 8.5-6.5 15-15 15s-15-6.5-15-15 6.5-15 15-15 15 6.5 15 15M273 40v28.5"/>
+          <path d="M286 68.5V40m0 14c0-8.5 5.6-14.8 15-14.8"/>
+          <path d="M313 40v28.5"/>
+          <circle cx="340" cy="54" r="15"/>
+        </g>
+        <circle cx="313" cy="28.5" r="3.15" fill="currentColor"/>
+      </svg>
+    </span>
+    <span class="who" id="who" hidden><span class="who-mail" id="who-mail"></span> <button type="button" class="link" id="out">Esci</button></span>
+  </header>
+
+  <!-- Prima di entrare: mail e codice, come in Dettario -->
+  <main class="sheet" id="gate">
+    <div class="sheet-head">
+      <h1 class="display small">Persone</h1>
+      <p class="prose intro">Per chi gestisce gli accessi a Dettario. Scrivi la tua mail: ti arriva un codice di sei cifre.</p>
+    </div>
+    <form class="line" id="mail-form" novalidate>
+      <span class="m">Mail</span>
+      <div class="v">
+        <div class="fields">
+          <input class="input" id="mail" type="email" placeholder="nome@esempio.it" aria-label="La tua mail" autocomplete="email" spellcheck="false">
+          <button class="btn-solid" type="submit">Mandami il codice</button>
+        </div>
+        <p class="hint" id="mail-help">Il codice arriva per mail e vale un’ora.</p>
+      </div>
+    </form>
+    <form class="line" id="code-form" novalidate hidden>
+      <span class="m">Codice</span>
+      <div class="v">
+        <div class="fields">
+          <input class="input digits" id="code" inputmode="numeric" autocomplete="one-time-code" placeholder="000000" maxlength="6" aria-label="Codice di sei cifre">
+          <button class="btn-solid" type="submit" id="enter" disabled>Entra</button>
+        </div>
+        <p class="hint" id="code-help"></p>
+        <p class="links"><button type="button" class="link" id="again">Rimandami il codice</button><button type="button" class="link" id="change">Cambia indirizzo</button></p>
+      </div>
+    </form>
+  </main>
+
+  <!-- Dentro -->
+  <main class="sheet" id="desk" hidden>
+    <div class="sheet-head">
+      <h1 class="display small">Persone</h1>
+      <p class="prose intro">Chi può entrare in Dettario, chi chiede di farlo, e quanto ha usato questo mese.</p>
+      <p class="hint" id="loading" role="status">Chiedo le persone al server di Dettario.</p>
+      <p class="hint bad" id="desk-error" role="alert" hidden></p>
+    </div>
+
+    <section class="block" id="requests" hidden aria-labelledby="req-t">
+      <h2 class="label" id="req-t">Richieste <span class="count" id="req-n"></span></h2>
+      <div id="req-list"></div>
+    </section>
+
+    <section class="block" id="add" aria-labelledby="add-t" hidden>
+      <h2 class="label" id="add-t">Aggiungi</h2>
+      <form class="line" id="add-form" novalidate>
+        <span class="m">Nuova</span>
+        <div class="v">
+          <div class="fields add">
+            <input class="input" id="add-mail" type="email" placeholder="Mail" aria-label="Mail" autocomplete="off" spellcheck="false">
+            <input class="input" id="add-name" placeholder="Nome" aria-label="Nome, facoltativo" autocomplete="off">
+            <label class="cap"><input class="input amount" id="add-cap" inputmode="decimal" value="15" aria-label="Tetto in dollari al mese"><span>$ al mese</span></label>
+            <button class="btn-solid" type="submit" id="add-go" disabled>Aggiungi</button>
+          </div>
+          <p class="hint" id="add-help">All’indirizzo arriva una mail con il link per scaricare Dettario. Entra scrivendo questo indirizzo: il codice arriva per mail. Parte con le chiavi di Dettario, gratis; il resto si cambia dalla sua riga.</p>
+        </div>
+      </form>
+    </section>
+
+    <section class="block" id="ppl" aria-labelledby="ppl-t" hidden>
+      <h2 class="label" id="ppl-t">Chi usa Dettario</h2>
+      <div id="ppl-list"></div>
+    </section>
+
+    <section class="block" id="billing" aria-labelledby="bill-t" hidden>
+      <h2 class="label" id="bill-t">Il conto del mese</h2>
+      <div class="line">
+        <span class="m" id="bill-when"></span>
+        <div class="v">
+          <dl class="bill" id="bill"></dl>
+          <p class="hint" id="bill-foot"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Questa pagina non usa cookie né strumenti di tracciamento. Le stesse cose si fanno da Dettario, in «Persone».</p>
+  </footer>
+
+  <script src="persone.js" type="module"></script>
+</body>
+</html>
