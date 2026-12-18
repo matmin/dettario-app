@@ -296,7 +296,7 @@ function renderPeople() {
   for (const p of people) {
     const row = el('div', `line person${p.revokedAt ? ' off' : ''}${fresh.has(p.id) ? ' fresh' : ''}`)
     row.id = `persona-${p.id}`
-    row.append(el('span', 'm', p.isAdmin ? 'Sei tu' : p.keys === 'own' ? 'sue chiavi' : usd(p.costUsd)))
+    row.append(el('span', 'm', p.isAdmin ? 'Sei tu' : p.keys === 'own' ? 'Sue chiavi' : usd(p.costUsd)))
     const v = el('div', 'v')
     v.append(el('p', 'name', p.isAdmin ? p.email : nameOf(p)))
     if (!p.isAdmin && p.name) v.append(el('p', 'mail', p.email))
@@ -531,7 +531,7 @@ function renderBill() {
         ? `Questo indirizzo c’è già: è la riga di ${nameOf(res.person)}, qui sotto.`
         : res.mail === 'failed'
           ? noMail(res.person)
-          : `Fatto: la mail è partita per ${m}. Entra scrivendo questo indirizzo in Dettario.`
+          : `Fatto: la mail è partita per ${m}. La persona entra scrivendo questo indirizzo in Dettario.`
       mail.value = ''
       $('#add-name').value = ''
       $('#add-cap').value = '15'
